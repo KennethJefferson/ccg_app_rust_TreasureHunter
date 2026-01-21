@@ -1,0 +1,47 @@
+[package]
+name = "treasure-hunter"
+version = "0.1.0"
+edition = "2021"
+authors = ["Tony"]
+description = "Scan markdown files for URLs and download files to source directory"
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "4.4", features = ["derive"] }
+
+# Async runtime and channels
+tokio = { version = "1.35", features = ["full"] }
+async-channel = "2.1"
+
+# HTTP client
+reqwest = { version = "0.12", features = ["stream"] }
+
+# Progress bars and terminal styling
+indicatif = "0.17"
+console = "0.15"
+
+# Error handling
+anyhow = "1.0"
+
+# File traversal
+walkdir = "2.4"
+
+# Regex for URL extraction
+regex = "1.10"
+lazy_static = "1.4"
+
+# CPU detection for default worker count
+num_cpus = "1.16"
+
+# Config and URL parsing
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+url = "2.5"
+
+# Async utilities
+futures = "0.3"
+tokio-util = { version = "0.7", features = ["io"] }
+
+[[bin]]
+name = "TreasureHunter"
+path = "src/main.rs"
